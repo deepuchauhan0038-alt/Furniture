@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharma Furniture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#15110e;--s1:#1e1813;--s2:#2a221b;--line:#3a3027;--tx:#f1e9dc;--mute:#a89b8a;--gold:#c9a469;--gold2:#e8cf9b;
+--head:"Cormorant Garamond",Georgia,serif;--body:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:var(--body);line-height:1.5;overflow-x:hidden}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:rgba(21,17,14,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font:700 26px var(--head);color:var(--gold2);margin-right:auto;letter-spacing:.02em}
+#q{flex:1 1 220px;max-width:340px;padding:11px 16px;border:1px solid var(--line);border-radius:99px;background:var(--s1);color:var(--tx);font:inherit;transition:border-color .2s,box-shadow .2s}
+#q:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,164,105,.15)}
+#q::placeholder{color:var(--mute)}
+
+.hero{position:relative;padding:54px 0 30px;overflow:hidden}
+.hero .wrap{display:grid;gap:10px;grid-template-columns:1fr;align-items:center}
+@media(min-width:780px){.hero .wrap{grid-template-columns:1.2fr .8fr}}
+h1{font:600 clamp(38px,7vw,68px)/1.02 var(--head);letter-spacing:-.01em}
+.hero p{margin-top:16px;color:var(--mute);max-width:42ch}
+.scene{perspective:800px;height:260px;display:grid;place-items:center}
+.rings{position:relative;width:200px;height:200px;transform-style:preserve-3d;animation:spin 18s linear infinite}
+.rings i{position:absolute;inset:0;border:1.5px solid var(--gold);border-radius:50%;opacity:.75}
+.rings i:nth-child(1){transform:rotateY(0)}
+.rings i:nth-child(2){transform:rotateY(60deg)}
+.rings i:nth-child(3){transform:rotateY(120deg)}
+.rings b{position:absolute;inset:78px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 60%,#7d6238);box-shadow:0 0 40px rgba(201,164,105,.5)}
+@keyframes spin{to{transform:rotateX(-18deg) rotateY(360deg)}}
+.rings{transform:rotateX(-18deg)}
+
+.cats{display:flex;gap:10px;overflow-x:auto;padding:18px 0;scrollbar-width:none}
+.cats button{flex:none;padding:9px 20px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 14px var(--body);cursor:pointer;transition:all .25s}
+.cats button:hover{color:var(--tx);border-color:var(--gold)}
+.cats button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b140c;border-color:transparent;transform:translateY(-1px)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;padding:8px 0 60px;perspective:1100px}
+.card{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;
+transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .3s,border-color .3s;animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+.card:hover{border-color:var(--gold);box-shadow:0 28px 40px -22px #000,0 0 0 1px rgba(201,164,105,.25)}
+@keyframes rise{from{opacity:0;transform:translateY(26px) rotateX(12deg)}}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,240,210,.18),transparent 60%)}
+.card:hover::after{opacity:1}
+.pic{aspect-ratio:1;overflow:hidden;background:var(--s2);display:grid;place-items:center}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .pic img{transform:scale(1.08)}
+.pic .ph{font:600 64px var(--head);color:var(--gold);opacity:.6}
+.card .in{padding:14px 16px 16px;transform:translateZ(30px)}
+.card h3{font:600 21px var(--head)}
+.card .pr{color:var(--gold2);font-weight:600;margin-top:2px}
+.card .meta{font-size:13px;color:var(--mute);margin-top:2px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:50px 10px;border:1px dashed var(--line);border-radius:18px}
+.empty b{display:block;font:600 24px var(--head);color:var(--tx);margin-bottom:6px}
+
+#sheet{position:fixed;inset:0;background:rgba(8,6,4,.72);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:10}
+#sheet.open{display:flex}
+.panel{position:relative;background:var(--s1);border:1px solid var(--line);width:100%;max-width:580px;max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;animation:up .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes up{from{translate:0 60px;opacity:0}}
+@media(min-width:700px){#sheet{align-items:center}.panel{border-radius:24px}}
+.gal{perspective:1000px;background:var(--s2);touch-action:pan-y;user-select:none}
+.main{aspect-ratio:1;overflow:hidden;display:grid;place-items:center;transform-style:preserve-3d}
+.main img{width:100%;height:100%;object-fit:cover;pointer-events:none;backface-visibility:hidden}
+.main img.flip{animation:flip .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes flip{from{opacity:0;transform:rotateY(var(--d,60deg)) scale(.92)}}
+.thumbs{display:flex;gap:8px;padding:10px 14px;background:var(--s1)}
+.thumbs button{flex:1;aspect-ratio:1;max-width:84px;border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;background:var(--s2);cursor:pointer;opacity:.55;transition:all .25s}
+.thumbs button.on{border-color:var(--gold);opacity:1;transform:translateY(-3px)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.det{padding:6px 20px 22px}
+.det h2{font:600 32px/1.1 var(--head)}
+.det .pr{font:600 24px var(--head);color:var(--gold2);margin:6px 0 12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:15px;margin:12px 0;padding:14px 0;border-block:1px solid var(--line)}
+dt{color:var(--mute)}
+.det p{color:var(--mute);font-size:15px}
+.wa{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#2fbf6b,#1c9c52);color:#fff;font:600 16px var(--body);cursor:pointer;margin-top:16px;transition:transform .2s,box-shadow .2s}
+.wa:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(47,191,107,.6)}
+.wa svg{width:22px;height:22px;fill:#fff}
+.close{position:absolute;right:12px;top:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(21,17,14,.8);color:var(--tx);font-size:16px;cursor:pointer}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 40px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">Sharma Furniture</div>
+  <input id="q" type="search" placeholder="Sofa, bed, table khojein" aria-label="Search">
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Ghar ko mile<br>ek nayi pehchaan.</h1>
+    <p>Pasand ki furniture chuniye aur WhatsApp par order dabaiye. Baaki baat seedha hamse.</p>
+  </div>
+  <div class="scene" aria-hidden="true"><div class="rings"><i></i><i></i><i></i><b></b></div></div>
+</div></section>
+
+<main class="wrap">
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>© Sharma Furniture</footer>
+
+<div id="sheet"><div class="panel" id="panel"></div></div>
+
+<script>
+/* ====== SETTINGS: yahi badalna hai ====== */
+const OWNER_NUMBER = "919876543210";  // owner ka WhatsApp number (91 ke sath, bina + ke)
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1_9eg1dmSdapd50ZuFOE1MhCBQP6Z-eLu0cDvLr9YlEU/gviz/tq?tqx=out:csv"; // Google Sheet ka CSV link
+/* Sheet columns:
+   id, name, category, price, colour, size, material, description, image1, image2, image3, image4
+   (image1 zaruri hai, baaki 3 optional. Maximum 4 photos) */
+
+let items=[],cat="All",term="";
+const $=s=>document.querySelector(s);
+const money=n=>"₹"+Number(String(n).replace(/[^\d.]/g,"")||0).toLocaleString("en-IN");
+const imgs=i=>[i.image1,i.image2,i.image3,i.image4].filter(Boolean);
+
+async function load(){
+  if(!SHEET_CSV_URL)return;
+  try{items=csv(await (await fetch(SHEET_CSV_URL)).text()).filter(r=>r.id&&r.name)}catch(e){}
+}
+function csv(t){
+  const rows=[];let r=[],c="",q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++}else if(ch=='"')q=false;else c+=ch}
+    else if(ch=='"')q=true;else if(ch==","){r.push(c);c=""}
+    else if(ch=="\n"){r.push(c);rows.push(r);r=[];c=""}else if(ch!="\r")c+=ch}
+  if(c||r.length){r.push(c);rows.push(r)}
+  const h=rows.shift().map(x=>x.trim());
+  return rows.map(a=>Object.fromEntries(h.map((k,i)=>[k,(a[i]||"").trim()])));
+}
+
+function render(){
+  const cats=["All",...new Set(items.map(i=>i.category).filter(Boolean))];
+  $("#cats").innerHTML=items.length?cats.map(c=>`<button class="${c==cat?"on":""}" data-c="${c}">${c}</button>`).join(""):"";
+  if(!items.length){$("#grid").innerHTML=`<div class="empty"><b>Jald hi nayi furniture aa rahi hai</b>Abhi koi product upload nahi hua hai.</div>`;return}
+  const list=items.filter(i=>(cat=="All"||i.category==cat)&&[i.name,i.category,i.colour,i.id].join(" ").toLowerCase().includes(term));
+  $("#grid").innerHTML=list.length?list.map((i,n)=>{const p=imgs(i)[0];return`
+   <div class="card" tabindex="0" data-id="${i.id}" style="--i:${n}">
+     <div class="pic">${p?`<img loading="lazy" src="${p}" alt="${i.name}">`:`<span class="ph">${i.name[0]}</span>`}</div>
+     <div class="in"><h3>${i.name}</h3><div class="pr">${money(i.price)}</div><div class="meta">${i.category||""}${i.colour?" · "+i.colour:""}</div></div>
+   </div>`}).join(""):`<div class="empty"><b>Kuch nahi mila</b>Dusra naam ya category try karein.</div>`;
+}
+
+/* card par 3D tilt aur roshni ki chamak */
+$("#grid").addEventListener("pointermove",e=>{
+  const c=e.target.closest(".card");if(!c)return;
+  const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+  c.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg) translateZ(8px)`;
+  c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");
+});
+["pointerout","pointerup","pointercancel"].forEach(ev=>$("#grid").addEventListener(ev,e=>{
+  const c=e.target.closest(".card");if(c)c.style.transform=""}));
+$("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openItem(c.dataset.id)});
+$("#grid").addEventListener("keydown",e=>{if(e.key=="Enter"){const c=e.target.closest(".card");if(c)openItem(c.dataset.id)}});
+$("#cats").addEventListener("click",e=>{if(e.target.dataset.c){cat=e.target.dataset.c;render()}});
+$("#q").addEventListener("input",e=>{term=e.target.value.toLowerCase().trim();render()});
+
+function openItem(id){
+  const i=items.find(x=>x.id==id);if(!i)return;
+  const ph=imgs(i);let k=0;
+  const row=(a,b)=>b?`<dt>${a}</dt><dd>${b}</dd>`:"";
+  $("#panel").innerHTML=`
+   <button class="close" aria-label="Band karein">✕</button>
+   <div class="gal"><div class="main" id="main">${ph.length?`<img id="mi" src="${ph[0]}" alt="${i.name}">`:""}</div>
+   ${ph.length>1?`<div class="thumbs">${ph.map((p,n)=>`<button data-n="${n}" class="${n?"":"on"}" aria-label="Photo ${n+1}"><img src="${p}" alt=""></button>`).join("")}</div>`:""}</div>
+   <div class="det"><h2>${i.name}</h2><div class="pr">${money(i.price)}</div>
+     <dl>${row("ID",i.id)}${row("Colour",i.colour)}${row("Size",i.size)}${row("Material",i.material)}${row("Category",i.category)}</dl>
+     ${i.description?`<p>${i.description}</p>`:""}
+     <button class="wa" id="wa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1a14 14 0 0 1-5.6-4.9c-.4-.6-1.4-1.9-1.4-3.6 0-1.7.9-2.5 1.2-2.8.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.4.8 1.300 1.7 2.100 1.100 1 2 1.300 2.300 1.400.3.100.5.100.6-.1l.9-1.100c.2-.2.400-.2.600-.1l2 1c.3.100.5.200.6.300.1.200.1.800-.1 1.400z"/></svg>WhatsApp par order karein</button></div>`;
+  $("#sheet").classList.add("open");document.body.style.overflow="hidden";
+  $("#wa").onclick=()=>order(i);$(".close").onclick=closeSheet;
+
+  const mi=$("#mi");
+  const show=n=>{
+    if(!mi||n==k)return;
+    mi.style.setProperty("--d",(n>k?60:-60)+"deg");k=n;mi.src=ph[n];
+    mi.classList.remove("flip");void mi.offsetWidth;mi.classList.add("flip");
+    document.querySelectorAll(".thumbs button").forEach((b,j)=>b.classList.toggle("on",j==n));
+  };
+  document.querySelectorAll(".thumbs button").forEach(b=>b.onclick=()=>show(+b.dataset.n));
+  let x0=null;const g=$(".gal");
+  g.addEventListener("pointerdown",e=>x0=e.clientX);
+  g.addEventListener("pointerup",e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;
+    if(Math.abs(d)>40&&ph.length>1)show(d<0?Math.min(k+1,ph.length-1):Math.max(k-1,0))});
+  /* gallery par halka 3D jhukav */
+  $("#main").addEventListener("pointermove",e=>{const m=$("#main"),b=m.getBoundingClientRect();
+    m.style.transform=`rotateY(${((e.clientX-b.left)/b.width-.5)*6}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*6}deg)`});
+  $("#main").addEventListener("pointerleave",()=>$("#main").style.transform="");
+}
+function closeSheet(){$("#sheet").classList.remove("open");document.body.style.overflow=""}
+$("#sheet").addEventListener("click",e=>{if(e.target.id=="sheet")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeSheet()});
+
+function order(i){
+  const lines=["Namaste, mujhe ye furniture chahiye:","",
+    "Name: "+i.name,"ID: "+i.id,
+    i.colour&&"Colour: "+i.colour,"Price: "+money(i.price),
+    i.size&&"Size: "+i.size,i.category&&"Category: "+i.category,
+    "Link: "+location.href.split("#")[0]+"#"+i.id,"","Kripya availability aur delivery batayein."].filter(l=>l!==false&&l!==""||l==="");
+  window.open("https://wa.me/"+OWNER_NUMBER+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
+}
+
+load().then(()=>{render();if(location.hash)openItem(decodeURIComponent(location.hash.slice(1)))});
+</script>
+</body>
+</html>
