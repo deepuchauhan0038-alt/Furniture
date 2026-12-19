@@ -145,8 +145,8 @@ function drawBanner(){
     <div class="dots" id="dots">${banners.map((_,i)=>`<button aria-label="Banner ${i+1}" data-i="${i}"></button>`).join("")}</div></div>`;
   const sl=[...document.querySelectorAll(".slide")],dots=[...document.querySelectorAll("#dots button")],n=sl.length;let cur=0,timer;
   const set=k=>{cur=(k+n)%n;sl.forEach((s,i)=>{let o=i-cur;if(o>n/2)o-=n;if(o<-n/2)o+=n;
-    s.style.transform=`translateX(${o*58}%) rotateY(${-o*38}deg) scale(${o?0.8:1})`;
-    s.style.opacity=o==0?1:Math.abs(o)==1?.4:0;s.style.zIndex=10-Math.abs(o);s.style.pointerEvents=o?"none":"auto"});
+    s.style.transform=`translateX(${o*62}%) rotateY(${-o*30}deg) scale(${o?0.82:1})`;
+    s.style.opacity=o==0?1:Math.abs(o)==1?.35:0;s.style.zIndex=10-Math.abs(o)});
     dots.forEach((d,i)=>d.classList.toggle("on",i==cur))};
   const play=()=>{clearInterval(timer);if(n>1)timer=setInterval(()=>set(cur+1),4500)};
   set(0);play();
@@ -154,9 +154,7 @@ function drawBanner(){
   const st=$("#bstage");let x0=null;
   st.addEventListener("pointerdown",e=>{x0=e.clientX;clearInterval(timer)});
   st.addEventListener("pointerup",e=>{if(x0!==null){const d=e.clientX-x0;if(Math.abs(d)>40)set(cur+(d<0?1:-1));x0=null}play()});
-  st.addEventListener("pointermove",e=>{const b=st.getBoundingClientRect();
-    st.style.transform=`rotateY(${((e.clientX-b.left)/b.width-.5)*7}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*5}deg)`});
-  st.addEventListener("pointerleave",()=>st.style.transform="");
+  st.addEventListener("pointercancel",()=>{x0=null;play()});
 }
 
 function render(){
